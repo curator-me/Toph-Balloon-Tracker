@@ -4,21 +4,11 @@ import urllib.parse
 import re
 
 SEGMENTS = [
-    {
-        "key": "sust-junior",
-        "name": "SUST Junior",
-        "url": "http://toph.co/c/national-high-school-2026-regional-round/standings?segment=sust-junior&start=0"
-    },
-    {
-        "key": "sust-secondary",
-        "name": "SUST Secondary",
-        "url": "http://toph.co/c/national-high-school-2026-regional-round/standings?segment=sust-secondary&start=0"
-    },
-    {
-        "key": "sust-higher-sec",
-        "name": "SUST Higher Sec",
-        "url": "http://toph.co/c/national-high-school-2026-regional-round/standings?segment=sust-higher-sec&start=0"
-    },
+#     {
+#         "key": "contest-name",
+#         "name": "Contest name",
+#         "url": "https://toph.co/c/{contest-url}/standings"
+#     }
 ]
 
 
@@ -82,17 +72,19 @@ def fetch_standings(segment_key: str):
                     break
                 label = problem_labels[i]
 
-                a_tag = td.find('a')
-                if a_tag:
-                    first_div = a_tag.find('div')
-                    if first_div and first_div.text.strip() == "100":
-                        prob_id = label
-                        parsed = urllib.parse.urlparse(a_tag.get('href', ''))
+                # If the td contains '-perfect' class, then it's a solved problem
+                td_classes = td.get('class', [])
+                if '-perfect' in td_classes:
+                    prob_id = label
+                    a_tag = td.find('a')
+                    if a_tag and 'href' in a_tag.attrs:
+                        parsed = urllib.parse.urlparse(a_tag['href'])
                         qs = urllib.parse.parse_qs(parsed.query)
                         if 'problem' in qs:
                             prob_id = qs['problem'][0]
-                        solved[label] = prob_id
+                    solved[label] = prob_id
 
+            # Only add participants who have solved at least one problem
             if solved:
                 participants.append({"handle": handle, "solved": solved})
 

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toph Balloon Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <div class="header-content">
+                <h1>🎈 Toph Balloon Tracker</h1>
+                <p>Real-time balloon delivery management</p>
+            </div>
+            <div class="controls">
+                <button id="pollBtn" class="btn primary">Poll & Sync</button>
+            </div>
+        </header>
+
+        <div id="segmentTabs" class="segment-tabs"></div>
+
+        <main>
+            <div class="stats-bar" id="statsBar"></div>
+            <div class="table-container">
+                <table id="standingsTable">
+                    <thead>
+                        <tr id="tableHeadRow">
+                            <th>Participant</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
